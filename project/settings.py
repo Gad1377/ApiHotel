@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'drf_spectacular',
     'api_hotel',
+    'api_rest',
 ]
 
 MIDDLEWARE = [
@@ -146,6 +147,11 @@ REST_FRAMEWORK = {
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),  # Время жизни токена доступа, установлено 30 минут, по умолчанию 5 минут
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),  # Время жизни токена обновления, установлено 7 дней, по умолчанию 1 день
+    'ROTATE_REFRESH_TOKENS': False,
+    'BLACKLIST_AFTER_ROTATION': False,
+    'ALGORITHM': 'HS256',
+    'SIGNING_KEY': SECRET_KEY,
+    'AUTH_HEADER_TYPES': ('Bearer',),
 }
 
 # Чтобы была возможно обрабатывать формы при https протоколе
